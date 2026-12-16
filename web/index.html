@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#101114" />
+    <script>
+      if (localStorage.getItem("workbench.theme") === "light")
+        document.documentElement.dataset.theme = "light";
+    </script>
+    <title>会话工作台 · 微信与 QQ</title>
+    <link rel="stylesheet" href="/workspace.css" />
+    <link rel="stylesheet" href="/owner-chat.css" />
+    <link rel="icon" href="/brand.png" />
+    <script src="/workspace.js" defer></script>
+    <script src="/account.js" defer></script>
+    <script src="/owner-chat.js" defer></script>
+  </head>
+  <body>
+    <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="i-history" viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="19" rx="2.6"/><path d="M9 7h6m-6 4h6m-6 4h4"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.4 15.4A8.8 8.8 0 0 1 8.6 3.6a9 9 0 1 0 11.8 11.8Z"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"/></symbol>
+<symbol id="i-dot" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><path d="m9 3-1 2.7-2.8.5-1.5 2.6 1.5 2.1v2.2L3.7 15l1.5 2.7 2.8.6L9 21h5.7l1-2.7 2.8-.6 1.5-2.7-1.5-2v-2.1l1.5-2.1-1.5-2.6-2.8-.5L14.7 3Z"/><circle cx="11.9" cy="12" r="2.9"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7z" fill="currentColor" stroke-linejoin="round"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></symbol>
+<symbol id="i-signal" viewBox="0 0 24 24"><path d="M5 10v4m4-8v12m5-15v18m5-13v10"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+<symbol id="i-expand" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-7 7M10 20H4v-6m0 6 7-7"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.2 6.8M20 4v7h-7"/></symbol>
+<symbol id="i-external" viewBox="0 0 24 24"><path d="M13 4h7v7m0-7L10 14m-2-9H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
+<symbol id="i-screen" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="m10 13 4-4m-5 7-1 1a3.8 3.8 0 0 1-5-5l3-3a4 4 0 0 1 5 0m2-2 1-1a3.8 3.8 0 0 1 5 5l-3 3a4 4 0 0 1-5 0"/></symbol>
+<symbol id="i-wechat" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M14.8 5.3c-1.4-1.4-3.4-2.2-5.7-2.2-4.4 0-8 3-8 6.7 0 2.1 1.2 4 3.2 5.2l-.7 2.5 2.9-1.3c.6.2 1.4.3 2.1.3-.4-.8-.6-1.7-.6-2.6 0-3.8 3.6-6.9 7.9-7-.3-.6-.7-1.1-1.1-1.6ZM23 14c0-3-3-5.4-6.6-5.4S9.8 11 9.8 14s3 5.5 6.6 5.5c.8 0 1.5-.1 2.1-.3l2.6 1.3-.6-2.1c1.5-1 2.5-2.6 2.5-4.4Z"/><g fill="white" stroke="none"><circle cx="6.5" cy="8" r="1"/><circle cx="11.7" cy="8" r="1"/><circle cx="14.4" cy="12.8" r=".85"/><circle cx="18.8" cy="12.8" r=".85"/></g></symbol>
+<symbol id="i-qq" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2c-3.8 0-6 3.1-6 7.2 0 1-.8 2-1.2 3.2-1.4 2.4-2.4 5.4-1.3 5.7.7.2 1.6-.7 2.2-1.4.3 1.5 1.1 2.6 2.1 3.2-2.3.5-2.6 1.7-.6 2.1 1.9.4 3.5-.2 4.8-.6 1.2.4 2.9 1 4.8.6 2-.4 1.7-1.6-.6-2.1 1.1-.6 1.8-1.8 2.1-3.2.7.8 1.6 1.6 2.2 1.4 1.1-.3.1-3.3-1.3-5.7-.4-1.2-1.2-2.2-1.2-3.2C18 5.1 15.8 2 12 2Z"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M20 12.5a3 3 0 0 1-3 3H9l-5 4v-4.3a3 3 0 0 1-1-2.2V6a3 3 0 0 1 3-3h11a3 3 0 0 1 3 3z"/></symbol>
+<symbol id="i-inbox" viewBox="0 0 24 24"><path d="m3 14 3-9h12l3 9v5H3zm0 0h5l2 2h4l2-2h5"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12 2.4 2.4 4.6-5"/></symbol>
+<symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.4"/><path d="m15 15 5 5m-13-10h6m-3-3v6"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol></defs></svg>
+    <header class="bar">
+      <div class="identity"><img src="/brand.png" class="mark" alt="" width="27" height="24">
+        <h1>会话工作台</h1><span class="brandScope">微信 · QQ</span></div>
+      <div class="toolbar">
+        <button type="button" id="signInEntry" data-open="channelsDialog" hidden>QQ 登录</button>
+        <button type="button" id="openOwnerChat" class="toolbarBtn" aria-haspopup="dialog" aria-controls="ownerDialog" aria-label="沟通台" title="沟通台"><svg class="ico" aria-hidden="true"><use href="#i-chat"></use></svg><span>沟通台</span></button>
+        <button type="button" data-open="eventDialog" class="toolbarBtn" aria-label="运行记录"><svg class="ico history" aria-hidden="true"><use href="#i-history"></use></svg><span>运行记录</span></button>
+        <button type="button" data-open="settingsDialog" class="toolbarBtn" aria-label="设置"><svg class="ico settings" aria-hidden="true"><use href="#i-settings"></use></svg><span>设置</span></button>
+        <button type="button" id="themeToggle" class="toolbarBtn" aria-label="切换到浅色主题" title="切换到浅色主题"><svg class="ico" aria-hidden="true"><use href="#i-moon"></use></svg></button>
+        <button type="button" id="listen" class="primary"><svg class="ico" aria-hidden="true"><use href="#i-dot"></use></svg><span id="listenLabel">开始监听</span></button>
+      </div>
+    </header>
+    <div id="error" role="alert" hidden>
+      <span id="errorText"></span
+      ><button type="button" id="clearError" aria-label="关闭错误提示">
+        ×
+      </button>
+    </div>
+    <div id="notice" role="status"></div>
+    <div class="mobileNav" aria-label="工作区域"><button type="button" data-pane="operator" aria-pressed="true">工作台</button><button type="button" data-pane="account" aria-pressed="false">账号窗口</button></div>
+    <main class="desk" id="desk" data-mobile="operator">
+      <div class="operatorPane">
+        <section class="monitorCard" aria-label="监听状态">
+          <div class="hero">
+            <p class="heroLabel" data-state="idle"><span id="modeLabel">正在连接</span></p>
+            <div class="heroTitle"><h2>智能监听</h2><span id="heroModel"></span></div>
+            <span id="runtime" class="sr-only" role="status">连接中</span>
+            <span class="sr-only" id="workbenchContext">微信与 QQ</span>
+          </div>
+          <div class="metrics" aria-label="会话统计">
+            <div class="metric"><strong id="countContacts">—</strong><span>会话</span></div>
+            <div class="metric"><strong id="countActive">—</strong><span>进行中</span></div>
+            <div class="metric"><strong id="countReview">—</strong><span>待审批</span></div>
+          </div>
+        </section>
+      <aside class="panel directory" aria-labelledby="directoryTitle">
+        <div class="sidehead">
+          <h2 id="directoryTitle">会话列表</h2>
+          <button
+            type="button"
+            class="add"
+            data-open="addDialog"
+            aria-label="添加会话"
+            title="添加会话"
+          ><svg class="ico plus" aria-hidden="true"><use href="#i-plus"></use></svg></button>
+        </div>
+        <div class="listTools">
+          <label class="searchBox"
+            ><svg class="ico search" aria-hidden="true"><use href="#i-search"></use></svg
+            ><input
+              id="filter"
+              type="search"
+              placeholder="搜索联系人"
+              aria-label="筛选会话"
+          /></label>
+          <div class="switches" id="platformFilter" aria-label="平台筛选">
+            <button type="button" data-filter="all" aria-pressed="true">全部</button>
+            <button type="button" data-filter="wechat" aria-pressed="false">微信</button>
+            <button type="button" data-filter="qq" aria-pressed="false">QQ</button>
+          </div>
+        </div>
+        <div id="contactList" class="contactList"></div>
+        <div class="directoryFoot">
+          <div class="channelLights" aria-label="平台连接状态">
+            <span id="light-wechat" data-state="unknown">微信</span>
+            <span id="light-qq" data-state="unknown">QQ</span>
+          </div>
+          <button type="button" class="connectEntry" data-open="channelsDialog">平台连接 <svg class="ico arrow" aria-hidden="true"><use href="#i-arrow"></use></svg></button>
+        </div>
+      </aside>
+      </div>
+      <section class="panel accountPane" id="accountPane" aria-labelledby="accountTitle">
+        <div class="accountHead"><h2 id="accountTitle">账号窗口</h2><span id="accountStatus" class="connection" role="status">正在检查</span>
+          <div class="accountTabs" aria-label="选择账号平台">
+            <button type="button" data-account="wechat" aria-pressed="true">微信</button>
+            <button type="button" data-account="qq" aria-pressed="false">QQ</button>
+          </div>
+          <select id="sourcePicker" aria-label="选择客户端窗口" hidden></select>
+          <button type="button" id="expandAccount" class="iconButton" aria-label="展开账号窗口" title="展开账号窗口" aria-pressed="false"><svg class="ico expand" aria-hidden="true"><use href="#i-expand"></use></svg></button>
+        </div>
+        <div class="nativeStage" id="nativeStage">
+          <span id="stageNote" class="stageNote" hidden></span>
+          <div class="windowScroll" id="windowScroll" hidden><img id="accountImage" alt="当前客户端实时窗口" draggable="false"></div>
+          <div class="windowEmpty" id="windowEmpty"><svg class="ico screen" aria-hidden="true"><use href="#i-screen"></use></svg><h3 id="windowMessage">正在查找窗口</h3><p id="windowHint"></p>
+            <button type="button" class="primary" id="connectAccount" hidden>连接客户端</button>
+            <a id="panelLink" target="_blank" rel="noopener" hidden>打开登录面板 ↗</a></div>
+        </div>
+        <div class="accountFoot"><span class="windowSource"><svg class="ico screen" aria-hidden="true"><use href="#i-screen"></use></svg><span id="sourceLabel">本机客户端</span></span>
+          <div class="footActions">
+            <button type="button" id="focusWindow" hidden><svg class="ico external" aria-hidden="true"><use href="#i-external"></use></svg>在桌面打开</button>
+            <button type="button" id="zoomWindow" aria-pressed="false" hidden><svg class="ico zoom" aria-hidden="true"><use href="#i-zoom"></use></svg><span>原始尺寸</span></button>
+            <button type="button" id="refreshWindow" class="iconButton" title="刷新账号窗口" aria-label="刷新账号窗口"><svg class="ico refresh" aria-hidden="true"><use href="#i-refresh"></use></svg></button>
+          </div>
+        </div>
+      </section>
+    </main>
+    <dialog id="detailDialog" aria-labelledby="conversationTitle">
+      <div class="dialogHead detailHead"><span>会话详情</span><button type="button" class="close" data-close aria-label="返回工作台" autofocus><svg class="ico close" aria-hidden="true"><use href="#i-close"></use></svg></button></div>
+      <div class="detailBody">
+      <section class="panel conversation" aria-labelledby="conversationTitle">
+        <div class="conversationHeader">
+          <div>
+            <div id="conversationMeta" class="kicker">对话空间</div>
+            <h2 id="conversationTitle">会话记录</h2>
+          </div>
+          <span class="tag" id="phase" hidden></span>
+        </div>
+        <div class="views" id="views" hidden aria-label="显示内容">
+          <button type="button" data-view="all" aria-pressed="true">
+            全部动态</button
+          ><button type="button" data-view="chat" aria-pressed="false">
+            聊天消息</button
+          ><button type="button" data-view="plans" aria-pressed="false">
+            回复计划
+          </button>
+        </div>
+        <div id="stream" class="stream"></div>
+      </section>
+      <aside class="panel strategy" aria-labelledby="strategyTitle">
+        <div class="sidehead"><h2 id="strategyTitle">会话策略</h2></div>
+        <div id="policyEmpty" class="emptySmall">
+          选择会话后，可调整该联系人的托管模式与人设。
+        </div>
+        <form id="policyForm" hidden>
+          <label
+            >托管模式<select id="policyMode">
+              <option value="inherit">跟随全局</option>
+              <option value="auto">自动回复</option>
+              <option value="review">草稿审批</option>
+              <option value="paused">暂停 AI</option>
+            </select></label
+          >
+          <label
+            >专属人设<textarea
+              id="policyPersona"
+              rows="4"
+              placeholder="留空时使用全局人设"
+            ></textarea>
+          </label>
+          <label
+            >关系备注<textarea
+              id="relationship"
+              rows="3"
+              placeholder="例如怎么称呼对方、最近聊过什么"
+            ></textarea>
+          </label>
+          <button type="submit" class="primary wide" id="policySave">
+            保存策略
+          </button>
+          <button type="button" class="wide" id="takeover">人工接管</button>
+          <details id="contactMemory" class="manage" hidden>
+            <summary>对话记忆</summary>
+            <p id="memoryText"></p>
+            <small id="memoryUpdated"></small>
+            <button type="button" class="wide" id="prepareMemory">从最近对话整理</button>
+          </details>
+          <details class="manage">
+            <summary>管理会话</summary>
+            <button type="button" class="dangerText" id="removeContact">
+              移出工作台
+            </button>
+          </details>
+        </form>
+        <div class="modelSummary">
+          <span class="kicker" id="modelScope">全局模型</span><strong id="modelName">—</strong
+          ><span id="defaultMode"></span>
+        </div>
+      </aside>
+      </div>
+    </dialog>
+    <dialog id="ownerDialog" aria-labelledby="ownerTitle">
+      <div class="dialogHead ownerHead">
+        <div class="ownerIdentity">
+          <span class="ownerMark" aria-hidden="true"><svg class="ico"><use href="#i-chat"></use></svg></span>
+          <div><h1 id="ownerTitle">沟通台</h1><p>直接和模型商量私聊回复的设定</p></div>
+        </div>
+        <button type="button" class="close" data-close aria-label="关闭沟通台"><svg class="ico" aria-hidden="true"><use href="#i-close"></use></svg></button>
+      </div>
+      <div class="ownerMobileNav" aria-label="沟通台视图">
+        <button type="button" data-owner-view="chat" aria-pressed="true" aria-controls="ownerConversation">对话</button>
+        <button type="button" data-owner-view="rules" aria-pressed="false" aria-controls="ownerRulesPanel">生效设定</button>
+      </div>
+      <div class="ownerLayout" id="ownerLayout" data-view="chat">
+        <section class="ownerConversation" id="ownerConversation" aria-label="与模型的对话">
+          <div class="ownerFeed" id="ownerFeed" tabindex="0" aria-label="沟通记录">
+            <div class="ownerIntro" id="ownerIntro" hidden>
+              <svg class="ico" aria-hidden="true"><use href="#i-chat"></use></svg>
+              <h2>想让模型怎么接话？</h2>
+              <p>告诉它新好友的来处、期望的语气，或一条设定该用到什么时候。</p>
+              <div id="ownerExamples" class="ownerExamples">
+                <button type="button" data-example="今晚会有几个人从贴吧加我；如果对方提到贴吧，就顺着这个话题聊。">交代新好友的来处 <span aria-hidden="true">↗</span></button>
+                <button type="button" data-example="QQ 私聊以后回复短一点，每次只问一个问题。">调整回复语气 <span aria-hidden="true">↗</span></button>
+              </div>
+            </div>
+            <div id="ownerMessages" class="ownerMessages" role="log" aria-label="对话消息" aria-live="polite" aria-relevant="additions"></div>
+          </div>
+          <form id="ownerForm" class="ownerComposer">
+            <label for="ownerText" class="sr-only">告诉模型你的想法</label>
+            <textarea id="ownerText" rows="2" maxlength="4000" placeholder="告诉模型你的想法…" required autofocus></textarea>
+            <div class="ownerComposeTools">
+              <label for="ownerScope">默认范围
+                <select id="ownerScope">
+                  <option value="all">微信和 QQ</option><option value="qq">QQ 私聊</option><option value="wechat">微信私聊</option>
+                </select>
+              </label>
+              <button id="ownerSend" class="primary" type="submit" title="发送给模型（Ctrl + Enter）" disabled>发送给模型 <span aria-hidden="true">↑</span></button>
+            </div>
+          </form>
+        </section>
+        <aside class="ownerRulesPanel" id="ownerRulesPanel" aria-labelledby="ownerRulesTitle">
+          <div class="ownerRulesHead">
+            <h2 id="ownerRulesTitle">生效设定 <span id="ownerRuleCount"></span></h2>
+            <button type="button" id="ownerRefresh" class="iconButton" title="刷新沟通台" aria-label="刷新沟通台"><svg class="ico" aria-hidden="true"><use href="#i-refresh"></use></svg></button>
+          </div>
+          <p class="ownerRulesHint">这里的设定会用于之后的私聊回复。</p>
+          <ul id="ownerRules" class="ownerRules" aria-label="当前设定"></ul>
+          <p class="ownerRulesEmpty" id="ownerRulesEmpty" hidden>还没有生效的设定</p>
+        </aside>
+      </div>
+      <div class="ownerFeedback" id="ownerStatus" role="status"></div>
+      <div class="ownerFeedback ownerIssue" id="ownerError" role="alert"></div>
+    </dialog>
+    <dialog id="settingsDialog" aria-labelledby="settingsTitle">
+      <div class="dialogHead">
+        <h2 id="settingsTitle">工作台设置</h2>
+        <button type="button" class="close" data-close aria-label="关闭设置">
+          ×
+        </button>
+      </div>
+      <form id="settingsForm" class="dialogBody" aria-labelledby="settingsTitle">
+        <fieldset>
+          <legend>全局模型连接</legend>
+          <label
+            >API 地址<input type="url" id="baseUrl" required autofocus /></label
+          ><label>模型名称<input id="model" required /></label
+          ><label
+            >全局 API Key<input
+              type="password"
+              id="key"
+              aria-describedby="keyState"
+              autocomplete="off"
+              placeholder="留空保留已保存的密钥" /></label
+          ><small id="keyState"></small>
+          <label for="deepseekEffort">DeepSeek 思考强度
+            <select id="deepseekEffort" name="deepseek_chat_effort" aria-describedby="deepseekEffortScope">
+              <option value="off">关闭</option>
+              <option value="low">低</option>
+              <option value="high">高</option>
+              <option value="max">最高（max）</option>
+            </select>
+          </label>
+          <small id="deepseekEffortScope">用于沟通台和 QQ 私聊调用 DeepSeek 官方接口时。</small>
+        </fieldset>
+        <fieldset>
+          <legend>监听范围</legend>
+          <label class="scopeChoice" for="selectedChats">
+            <input id="selectedChats" name="qqScope" value="selected" type="radio" checked />手动选择会话</label>
+          <label class="scopeChoice" for="allFriends">
+            <input id="allFriends" name="qqScope" value="friends" type="radio" />仅 QQ 好友私聊</label>
+          <label class="scopeChoice" for="allPrivate">
+            <input id="allPrivate" name="qqScope" value="private" type="radio" aria-describedby="privateScopeHelp" />全部 QQ 私聊</label>
+          <small id="privateScopeHelp">包含新好友和非好友发来的临时私信。群聊不参与。</small>
+          <label id="wechatScopeOption" class="scopeChoice" for="includeSelectedWechat" hidden>
+            <input id="includeSelectedWechat" name="include_selected_wechat" type="checkbox" />同时监听已选的微信私聊</label>
+        </fieldset>
+        <fieldset>
+          <legend>QQ 私聊设置</legend>
+          <label for="qqPrivateProvider">QQ 私聊模型
+            <select id="qqPrivateProvider" name="qq_private_provider" aria-describedby="qqPrivateKeyState">
+              <option value="default">跟随全局模型</option>
+              <option value="glm-5.3-flash">GLM-5.3-Flash</option>
+            </select>
+          </label>
+          <small id="qqPrivateKeyState"></small>
+          <label for="qqCharacter">QQ 私聊角色
+            <select id="qqCharacter">
+              <option value="">使用工作台人设</option>
+              <option value="linmian">林眠（眠眠） · AI 角色</option>
+            </select>
+          </label>
+        </fieldset>
+        <fieldset>
+          <legend>默认会话策略</legend>
+          <div class="formRow">
+            <label
+              >托管模式<select id="globalMode">
+                <option value="preview">草稿审批</option>
+                <option value="auto">自动回复</option>
+              </select></label
+            ><label
+              >合并等待（秒）<input
+                id="debounce"
+                type="number"
+                min="0.5"
+                max="15"
+                step="0.1"
+                required
+            /></label>
+          </div>
+          <label
+            >全局人设<textarea id="persona" rows="3" required></textarea></label
+          ><label>回复要求<textarea id="rules" rows="3"></textarea></label
+          ><label
+            >每条气泡字数上限<input
+              type="number"
+              min="10"
+              max="2000"
+              id="chars"
+              required
+          /></label>
+        </fieldset>
+        <button type="submit" class="primary" id="saveSettings">
+          保存设置
+        </button>
+      </form>
+      <div class="dialogBody extra">
+        <details>
+          <summary>模型试聊</summary>
+          <form id="trialForm">
+            <label
+              >试聊平台
+              <select id="trialPlatform">
+                <option value="qq">QQ 私聊</option>
+                <option value="wechat">微信私聊</option>
+              </select>
+            </label>
+            <label
+              >试聊消息<textarea
+                required
+                id="trialText"
+                rows="2"
+              ></textarea></label
+            ><button type="submit" id="trialRun">生成计划预览</button>
+            <div id="trialResult" class="trialOutput" role="status"></div>
+          </form>
+        </details>
+        <details>
+          <summary>后台服务</summary>
+          <button type="button" class="dangerText" id="shutdown">
+            退出工作台服务
+          </button>
+        </details>
+      </div>
+    </dialog>
+    <dialog id="addDialog" aria-labelledby="addTitle">
+      <div class="dialogHead">
+        <h2 id="addTitle">添加会话</h2>
+        <button
+          type="button"
+          class="close"
+          data-close
+          aria-label="关闭添加会话"
+        >
+          ×
+        </button>
+      </div>
+      <div class="dialogBody" id="addAutoScope" hidden>
+        <p id="addScopeHint"></p>
+        <button type="button" id="manageScope">查看监听范围</button>
+      </div>
+      <form class="dialogBody" id="searchForm">
+        <label
+          >平台<select id="searchPlatform">
+            <option value="wechat">微信</option>
+            <option value="qq">QQ</option>
+          </select></label
+        ><label
+          >联系人或群聊<input
+            id="query"
+            type="search"
+            required
+            autofocus
+            placeholder="输入名称或账号" /></label
+        ><button type="submit" class="primary" id="searchSubmit">搜索</button>
+        <div id="searchResults" role="status"></div>
+      </form>
+    </dialog>
+    <dialog id="channelsDialog" aria-labelledby="channelsTitle">
+      <div class="dialogHead">
+        <h2 id="channelsTitle">平台连接</h2>
+        <button
+          class="close"
+          type="button"
+          data-close
+          autofocus
+          aria-label="关闭平台连接"
+        >
+          ×
+        </button>
+      </div>
+      <div id="channels" class="dialogBody"></div>
+    </dialog>
+    <dialog id="eventDialog" aria-labelledby="eventsTitle">
+      <div class="dialogHead">
+        <h2 id="eventsTitle">运行记录</h2>
+        <button
+          class="close"
+          type="button"
+          data-close
+          autofocus
+          aria-label="关闭运行记录"
+        >
+          ×
+        </button>
+      </div>
+      <div id="events" class="dialogBody"></div>
+    </dialog>
+  </body>
+</html>
